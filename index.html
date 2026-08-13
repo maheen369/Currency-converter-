@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter App</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #121212;
+            color: #ffffff;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1e1e1e;
+            padding: 30px 25px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+        }
+
+        h2 {
+            color: #00adb5;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: #2b2b2b;
+            border: 1px solid #444;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #00adb5;
+        }
+
+        .dropdowns {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .swap-icon {
+            font-size: 20px;
+            color: #00adb5;
+            margin-top: 18px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #00adb5;
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 173, 181, 0.3);
+        }
+
+        button:active {
+            opacity: 0.8;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #2b2b2b;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 4px solid #00adb5;
+        }
+
+        .result-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #00adb5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Currency Converter 💱</h2>
+
+        <div class="input-group">
+            <label>Amount (Raqam):</label>
+            <input type="number" id="amount" value="100" placeholder="100">
+        </div>
+
+        <div class="dropdowns">
+            <div style="flex: 1;">
+                <label>From (Se):</label>
+                <select id="fromCurrency">
+                    <option value="USD">USD ($)</option>
+                    <option value="PKR">PKR (Rs)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="INR">INR (₹)</option>
+                    <option value="AED">AED (Dirham)</option>
+                    <option value="SAR">SAR (Riyal)</option>
+                </select>
+            </div>
+
+            <div class="swap-icon">➡️</div>
+
+            <div style="flex: 1;">
+                <label>To (Mein):</label>
+                <select id="toCurrency">
+                    <option value="PKR" selected>PKR (Rs)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="INR">INR (₹)</option>
+                    <option value="AED">AED (Dirham)</option>
+                    <option value="SAR">SAR (Riyal)</option>
+                </select>
+            </div>
+        </div>
+
+        <button onclick="convertCurrency()">Convert Karein</button>
+
+        <div class="result-box">
+            <div id="resultText" class="result-text">---</div>
+        </div>
+    </div>
+
+    <script>
+        const exchangeRates = {
+            USD: 1,
+            PKR: 278.50,
+            EUR: 0.92,
+            INR: 83.90,
+            AED: 3.67,
+            SAR: 3.75
+        };
+
+        function convertCurrency() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const from = document.getElementById('fromCurrency').value;
+            const to = document.getElementById('toCurrency').value;
+
+            if (isNaN(amount) || amount <= 0) {
+                document.getElementById('resultText').textContent = "Sahi Raqam Likhein!";
+                return;
+            }
+
+            const amountInUSD = amount / exchangeRates[from];
+            const convertedAmount = (amountInUSD * exchangeRates[to]).toFixed(2);
+
+            document.getElementById('resultText').textContent = `${amount} ${from} = ${convertedAmount} ${to}`;
+        }
+
+        convertCurrency();
+    </script>
+</body>
+</html>
